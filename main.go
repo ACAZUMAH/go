@@ -77,6 +77,47 @@ func incrementSends(sendsSofar, sendsToAdd int) int {
 	return sendsSofar + sendsToAdd
 }
 
+/*
+* type assertions
+*/
+
+type expense interface {
+	cost() string
+}
+
+type email struct {
+	body string
+	toAddress string
+}
+
+
+func (e email) cost() float64 {
+	return float64(len(e.body)) * 0.1
+}
+
+func getExpenseReport(e expense) (string, float64) {
+	em, ok := e.(email)
+	
+	if(ok){
+		return em.toAddress, em.cost()
+	}
+
+	return "", 0.0
+}
+
+/*
+* switch with type assertions
+*/
+
+func getReport(e expense) (string, float64) {
+	switch v := e.(type) {
+	    case email:
+		    return v.toAddress, v.cost()
+		default: 
+		   return "", 0.0
+	}
+}
+
 func getNames() (string, string) {
 	return "John", "Doe"
 }
